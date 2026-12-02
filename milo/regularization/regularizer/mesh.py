@@ -176,7 +176,11 @@ def compute_mesh_regularization(
             reset_sdf_values = False  # TODO: Maybe not needed?
         
         if iteration >= config["learnable_sdf_reset_stop_iter"]:
-            assert iteration > config["start_iter"]
+            # >=, not >: a run resumed from a checkpoint (train.py --start_checkpoint) sets
+            # start_iter to its first iteration, and the `iteration == start_iter` block
+            # below forces the resets anyway. With > every resume past
+            # learnable_sdf_reset_stop_iter died here on its first step.
+            assert iteration >= config["start_iter"]
             reset_sdf_values = False
     else:
         print(f"[INFO] Stopping mesh regularization at iteration {iteration}.")

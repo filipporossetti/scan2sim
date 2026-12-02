@@ -43,10 +43,17 @@ def initialize_depth_order_supervision(
         for i_image in tqdm(range(len(viewpoint_stack)), desc="Building depth priors"):
             gt_image = viewpoint_stack[i_image].original_image.permute(1, 2, 0) # H, W, C
             supervision_disparity = apply_depthanything(dav2, image=gt_image)
-            supervision_disparity = (
-                (supervision_disparity - supervision_disparity.min()) 
-                / (supervision_disparity.max() - supervision_disparity.min())
-            )
+            # A uniform image - a blown-out wall, a backlit window - makes DepthAnything
+            # return a constant disparity, and this normalisation becomes 0/0. The NaN
+            # prior then poisons the loss the moment that view is drawn, with no error.
+            # Test for finiteness first: a NaN range fails "< 1e-6" as well as "> 1e-6",
+            # so checking the range alone would let it straight through.
+            _lo, _hi = supervision_disparity.min(), supervision_disparity.max()
+            _rng = _hi - _lo
+            if not torch.isfinite(_rng) or _rng < 1e-6:
+                supervision_disparity = torch.full_like(supervision_disparity, 0.5)
+            else:
+                supervision_disparity = (supervision_disparity - _lo) / _rng
             supervision_depth = 1. / (0.1 + 0.9 * supervision_disparity)
             depth_priors.append(supervision_depth.squeeze().unsqueeze(0).to('cpu'))  # (1, H, W)
 
