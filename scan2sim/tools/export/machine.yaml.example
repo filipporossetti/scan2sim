@@ -1,0 +1,79 @@
+name: machine
+# Kinematic structure of the machine: one link per moving part, one joint per movement.
+#
+# The scan gives ONE mesh: geometry, not kinematics. You declare the joints here.
+# Flow: segment the mesh into moving parts -> save them in parts/ -> fill in this
+# file -> `python tools/export/build_urdf.py` emits the URDF with joints.
+#
+# FRAME: that of the exported environment (metric, gravity-aligned, up=+Z, floor z=0).
+# Joint origins are written in ABSOLUTE coordinates of that frame — read them straight
+# off the scan in MeshLab or Blender. build_urdf.py converts them into the
+# parent-relative coordinates URDF requires.
+
+units: meters
+mesh_dir: ../output/<scene>/parts   # relative to this file
+density_default: 7800    # kg/m3, steel: used only when mass_kg is left empty
+
+links:
+  - name: base
+    mesh: base.obj
+    mass_kg: 2500        # put the REAL weight: a scan treated as solid overestimates
+    root: true           # the link fixed to the ground
+
+  - name: column
+    mesh: column.obj
+    mass_kg: 800
+
+  - name: table_x
+    mesh: table_x.obj
+    mass_kg: 350
+
+  - name: slide_y
+    mesh: slide_y.obj
+    mass_kg: 220
+
+  - name: spindle_z
+    mesh: spindle_z.obj
+    mass_kg: 180
+
+  - name: door
+    mesh: door.obj
+    mass_kg: 45
+
+joints:
+  - name: j_column
+    type: fixed          # structural: no movement
+    parent: base
+    child: column
+
+  - name: j_x
+    type: prismatic
+    parent: base
+    child: table_x
+    origin: [0.0, 0.0, 0.90]     # a point on the axis, ABSOLUTE coordinates
+    axis:   [1, 0, 0]            # translation direction
+    limits: {lower: -0.40, upper: 0.40, effort: 8000, velocity: 0.5}
+
+  - name: j_y
+    type: prismatic
+    parent: table_x
+    child: slide_y
+    origin: [0.0, 0.0, 0.95]
+    axis:   [0, 1, 0]
+    limits: {lower: -0.25, upper: 0.25, effort: 8000, velocity: 0.5}
+
+  - name: j_z
+    type: prismatic
+    parent: column
+    child: spindle_z
+    origin: [0.0, 0.0, 1.60]
+    axis:   [0, 0, 1]
+    limits: {lower: -0.50, upper: 0.0, effort: 6000, velocity: 0.3}
+
+  - name: j_door
+    type: revolute
+    parent: base
+    child: door
+    origin: [0.80, -0.60, 1.20]  # a point on the HINGE
+    axis:   [0, 0, 1]            # vertical axis
+    limits: {lower: 0.0, upper: 1.92, effort: 50, velocity: 1.0}   # ~110 degrees

@@ -1,0 +1,40 @@
+# MILo's root .gitignore drops *.sh and *.ply: the pipeline is shell scripts
+!*.sh
+
+# Data lives outside the repository. input/ and output/ are symlinks to a data volume:
+# no trailing slash, so the pattern also matches the symlink and it is never committed.
+/input
+/output
+
+# Heavy binaries and generated assets: all regenerable from the capture
+*.bin
+*.ckpt
+*.pth
+*.ply
+*.obj
+*.stl
+*.glb
+*.usd
+*.usda
+*.usdc
+*.npz
+*.zip
+*.mp4
+*.gif
+*.png
+*.jpg
+*.jpeg
+# ...except the images the documentation shows
+!docs/assets/*
+
+*.log
+__pycache__/
+*.pyc
+
+# Local sandbox for trying out external repositories, never committed
+/test
+# NVIDIA Streamer traces, dropped in the working directory by Isaac Sim streaming
+NvStreamer-*.etli
+/Nv/
+# Local Claude Code settings
+/.claude/
