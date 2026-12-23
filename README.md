@@ -73,7 +73,7 @@ One command runs the whole chain. Each scene ends with numbered deliverables in 
 
 <table>
   <tr>
-    <td width="50%"><img src="scan2sim/docs/assets/mesh_orbit.gif" alt="Orbit around the coloured mesh of the workshop"></td>
+    <td width="50%"><img src="scan2sim/docs/assets/mesh_dollhouse.jpg" alt="Coloured mesh of the workshop seen from above"></td>
     <td width="50%"><img src="scan2sim/docs/assets/walkthrough.gif" alt="Camera walk-through of the 3DGS layer"></td>
   </tr>
   <tr>
