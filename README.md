@@ -81,14 +81,6 @@ One command runs the whole chain. Each scene ends with numbered deliverables in 
     <td><b>3DGS layer</b> (<code>--gaussians</code>): what a camera sees, walking through</td>
   </tr>
   <tr>
-    <td><img src="scan2sim/docs/assets/collision.jpg" alt="Convex collision decomposition of a scene"></td>
-    <td><img src="scan2sim/docs/assets/walkable.jpg" alt="Walkable map for a robot"></td>
-  </tr>
-  <tr>
-    <td><b>Collision</b>: convex pieces (CoACD) for URDF/MJCF, floor kept as one plane</td>
-    <td><b>Walkable map</b> for a 1.30 m robot of radius 0.30 m. Grey means never scanned, which is not the same as free</td>
-  </tr>
-  <tr>
     <td><img src="scan2sim/docs/assets/object_orbit.gif" alt="A CNC machining centre isolated as a standalone asset"></td>
     <td><img src="scan2sim/docs/assets/overlay.jpg" alt="Isaac Sim render: 3DGS over the collision mesh"></td>
   </tr>
